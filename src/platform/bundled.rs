@@ -5,7 +5,7 @@ pub(crate) fn register_defaults(_col: &mut Collection) -> Vec<Blob<u8>> {
     let mut out = Vec::new();
     #[cfg(feature = "basic")]
     out.extend(register_basic(_col));
-    #[cfg(feature = "emoji")]
+    #[cfg(all(feature = "emoji", not(target_arch = "wasm32")))]
     out.extend(register_emoji(_col));
     #[cfg(feature = "cjk")]
     out.extend(register_cjk(_col));
@@ -45,7 +45,7 @@ fn register_basic(col: &mut Collection) -> Vec<Blob<u8>> {
     out
 }
 
-#[cfg(feature = "emoji")]
+#[cfg(all(feature = "emoji", not(target_arch = "wasm32")))]
 #[allow(unused_variables, unused_mut)]
 fn register_emoji(col: &mut Collection) -> Vec<Blob<u8>> {
     let mut out = Vec::new();
