@@ -25,9 +25,9 @@ all-noto = ["basic", "emoji", "cjk"]
 local-fonts = ["dep:wasm-bindgen", "dep:wasm-bindgen-futures", "dep:js-sys", "dep:web-sys"]
 
 [dependencies]
-fontique = { version = "0.11", default-features = false, features = ["std"] }
+fontique = { version = "0.14", default-features = false, features = ["std"] }
 log = "0.4"
-parley = { version = "0.11", optional = true, default-features = false, features = [
+parley = { version = "0.14", optional = true, default-features = false, features = [
     "std",
 ] }
 thiserror = "2"

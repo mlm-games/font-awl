@@ -123,6 +123,7 @@ pub(crate) async fn load_local_fonts(collection: &mut Collection) -> Result<Vec<
             style: None,
             weight: None,
             axes: None,
+            ..Default::default()
         };
 
         collection.register_fonts(blob.clone(), Some(info));
